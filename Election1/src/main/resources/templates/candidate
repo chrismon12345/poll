@@ -1,0 +1,29 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout (~{::title='Candidates'}, ~{::content='this'})">
+<head>
+  <title> Candidates </title>
+</head>
+<body>
+  <div>
+    <h1>Candidates</h1>
+    <a class="btn btn-primary mb-3" th:href="@{/candidates/new}">Add Candidate</a>
+
+    <table class="table table-striped">
+      <thead>
+        <tr><th>#</th><th>Name</th><th>Party</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="c, iterStat : ${candidates}">
+          <td th:text="${iterStat.count}">1</td>
+          <td th:text="${c.name}">Name</td>
+          <td th:text="${c.party}">Party</td>
+          <td>
+            <a th:href="@{/candidates/{id}(id=${c.id})}" class="btn btn-sm btn-info">View</a>
+            <a th:href="@{/candidates/edit/{id}(id=${c.id})}" class="btn btn-sm btn-warning">Edit</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title th:replace="${pageTitle} :: title">My App</title>
+
+  <!-- Bootstrap CDN (quick) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}" />
+</head>
+<body>
+  <header th:replace="fragments/header :: headerFragment"></header>
+
+  <main class="container my-4">
+    <!-- the content of each page will be injected here -->
+    <div th:replace="${content}"></div>
+  </main>
+
+  <footer th:replace="fragments/footer :: footerFragment"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
